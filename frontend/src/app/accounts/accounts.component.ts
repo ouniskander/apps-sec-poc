@@ -26,6 +26,10 @@ export class AccountsComponent implements OnInit {
   error = signal('');
 
   ngOnInit(): void {
+    this.reload();
+  }
+
+  reload(): void {
     this.accountService.list().subscribe({
       next: (accounts) => this.accounts.set(accounts),
       error: (err) => this.error.set(`Could not load accounts: ${err.status}`),
