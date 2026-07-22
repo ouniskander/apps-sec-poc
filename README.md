@@ -25,7 +25,7 @@ The `git diff` between the two tags is the lesson.
 
 | # | Branch | Vulnerability class | OWASP Top 10 | Status |
 |---|---|---|---|---|
-| 01 | `01-base-app` | *(scaffolding — no lesson)* | — | in progress |
+| 01 | `01-base-app` | *(scaffolding — no lesson)* | — | ✅ done |
 | 02 | `02-broken-access-control` | IDOR on accounts and transfers | A01 | planned |
 | 03 | `03-auth-jwt-flaws` | unvalidated JWT issuer / audience / expiry | A07 | planned |
 | 04 | `04-injection-xss` | stored XSS, SQL injection | A03 | planned |

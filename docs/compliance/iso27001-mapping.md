@@ -1,0 +1,25 @@
+# ISO/IEC 27001:2022 Annex A — control mapping
+
+**Important:** ISO 27001 certifies an *organisation's* information security
+management system, not a codebase. A repository can supply *evidence* that
+supports specific Annex A controls; it can never itself be "ISO certified".
+This document maps the technical controls implemented here to the Annex A
+controls they contribute evidence toward.
+
+| Control | Title | Status | Implemented by | Evidence |
+|---|---|---|---|---|
+| A.5.15 | Access control | partial | topic 02 | ASVS V4.1.1, V4.2.1 |
+| A.5.18 | Access rights | not started | topic 03 | — |
+| A.8.2 | Privileged access rights | not started | topic 03 | — |
+| A.8.3 | Information access restriction | partial | topic 02 | ASVS V4.1.2 |
+| A.8.5 | Secure authentication | partial | topic 01, topic 03 | Keycloak OIDC, `keycloak/realm.json` |
+| A.8.8 | Management of technical vulnerabilities | not started | topic 07 | — |
+| A.8.9 | Configuration management | not started | topic 06 | — |
+| A.8.15 | Logging | not started | topic 08 | — |
+| A.8.24 | Use of cryptography | partial | topic 01, topic 03 | JWT signature validation, `application.yml` |
+| A.8.26 | Application security requirements | partial | this repository | ASVS L1 checklist |
+| A.8.28 | Secure coding | partial | topics 02, 04, 05 | — |
+| A.8.29 | Security testing in development and acceptance | partial | topic 02 onward | `security-tests/` |
+
+**Status values:** `not started`, `partial` (some evidence, gaps remain),
+`evidenced` (every supporting ASVS row passes).

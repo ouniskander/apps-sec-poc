@@ -1,0 +1,17 @@
+# OWASP Top 10 (2021) — coverage map
+
+Rows marked "not covered" are honest gaps, not oversights. They will be filled by
+the topic named in the roadmap.
+
+| ID | Category | Covered by | Exploit PoC | Fix |
+|---|---|---|---|---|
+| A01 | Broken Access Control | `02-broken-access-control` | *pending* | *pending* |
+| A02 | Cryptographic Failures | not covered | — | — |
+| A03 | Injection | `04-injection-xss` | *pending* | *pending* |
+| A04 | Insecure Design | `05-business-logic` | *pending* | *pending* |
+| A05 | Security Misconfiguration | `06-secrets-and-config` | *pending* | *pending* |
+| A06 | Vulnerable and Outdated Components | `07-vulnerable-dependencies` | *pending* | *pending* |
+| A07 | Identification and Authentication Failures | `03-auth-jwt-flaws` | *pending* | *pending* |
+| A08 | Software and Data Integrity Failures | not covered | — | — |
+| A09 | Security Logging and Monitoring Failures | `08-logging-and-audit` | *pending* | *pending* |
+| A10 | Server-Side Request Forgery | not covered | — | — |
