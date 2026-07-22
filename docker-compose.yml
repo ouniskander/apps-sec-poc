@@ -50,3 +50,11 @@ services:
       timeout: 5s
       retries: 12
       start_period: 20s
+
+  frontend:
+    build: ./frontend
+    container_name: bank-frontend
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
