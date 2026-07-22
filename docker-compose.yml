@@ -22,6 +22,12 @@ services:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: admin
       KC_HEALTH_ENABLED: "true"
+      # Pin the token issuer so it is always http://localhost:8080/realms/bank,
+      # regardless of whether the endpoint is reached via localhost (browser) or
+      # host.docker.internal (the containerised security tests). Without this the
+      # issuer varies by request host and the backend rejects the token with 401.
+      KC_HOSTNAME: http://localhost:8080
+      KC_HOSTNAME_STRICT: "false"
     volumes:
       - ./keycloak:/opt/keycloak/data/import:ro
     ports:
