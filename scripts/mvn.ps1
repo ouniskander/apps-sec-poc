@@ -17,7 +17,11 @@ param(
   [string[]]$MavenArgs
 )
 
-$ErrorActionPreference = 'Stop'
+# NOTE: 'Continue', not 'Stop'. Maven writes progress to stderr, and Windows
+# PowerShell 5.1 turns a native command's stderr into terminating error records.
+# With 'Stop' that aborts the run mid-build and truncates the output; we rely on
+# $LASTEXITCODE for the real result instead.
+$ErrorActionPreference = 'Continue'
 
 $modulePath = Join-Path $PSScriptRoot "..\$Module" | Resolve-Path
 $m2Path = Join-Path $HOME ".m2"
