@@ -1,0 +1,31 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { Observable } from 'rxjs';
+
+export interface Account {
+  id: number;
+  iban: string;
+  balance: number;
+}
+
+export interface TransferRequest {
+  fromAccountId: number;
+  toAccountId: number;
+  amount: number;
+  description: string;
+}
+
+const API = 'http://localhost:8081/api';
+
+@Injectable({ providedIn: 'root' })
+export class AccountService {
+  private http = inject(HttpClient);
+
+  list(): Observable<Account[]> {
+    return this.http.get<Account[]>(`${API}/accounts`);
+  }
+
+  transfer(request: TransferRequest): Observable<void> {
+    return this.http.post<void>(`${API}/transfers`, request);
+  }
+}

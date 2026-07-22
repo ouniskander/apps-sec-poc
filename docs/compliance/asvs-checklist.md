@@ -1,0 +1,65 @@
+# OWASP ASVS 4.0 Level 1 — checklist
+
+**Scope:** the demo bank application in this repository. Level 1 is the target;
+Level 2 is out of scope for a lab application and would produce hundreds of "n/a"
+rows, which is exactly the compliance theatre that makes such documents
+untrustworthy.
+
+**The rule:** a verdict of `pass` requires a link to a test, a commit, or a
+configuration file. No link, no pass.
+
+**Verdicts:** `pass` — control implemented and evidenced. `fail` — control absent
+or known broken. `n/a` — requirement does not apply to this application.
+
+This checklist starts with the requirements touched by topics 01 and 02 and grows
+as each topic lands. It is not yet the complete Level 1 set.
+
+## V1 — Architecture
+
+| ID | Requirement | Verdict | Evidence | Note |
+|---|---|---|---|---|
+| V1.2.1 | Application components run with unique, low-privilege accounts | fail | — | Every container runs as root; deferred to topic 06 |
+
+## V2 — Authentication
+
+| ID | Requirement | Verdict | Evidence | Note |
+|---|---|---|---|---|
+| V2.1.1 | Passwords are at least 12 characters | fail | `keycloak/realm.json` | Lab passwords are deliberately `password` |
+| V2.1.7 | Passwords are checked against a breach corpus | n/a | — | Lab identities only, no real users |
+
+## V3 — Session management
+
+| ID | Requirement | Verdict | Evidence | Note |
+|---|---|---|---|---|
+| V3.1.1 | Session tokens never appear in URL parameters | pass | `frontend/src/app/auth/token.interceptor.ts` | Token travels only in the `Authorization` header |
+| V3.3.1 | Logout invalidates the session | pass | `frontend/src/app/app.component.ts` | Delegated to Keycloak `logout()` |
+
+## V4 — Access control
+
+| ID | Requirement | Verdict | Evidence | Note |
+|---|---|---|---|---|
+| V4.1.1 | The application enforces access control on a trusted service layer | fail | `AccountService.findById` | Topic 02 |
+| V4.1.2 | User and data attributes used for access control cannot be manipulated by the client | fail | `AccountController` | Account id is taken from the path with no ownership check; topic 02 |
+| V4.1.3 | The principle of least privilege is enforced per function | fail | — | Topic 02 |
+| V4.2.1 | Direct object references are verified against the caller's authorisation | fail | `AccountService.findById` | Textbook IDOR; topic 02 |
+
+## V5 — Validation and encoding
+
+| ID | Requirement | Verdict | Evidence | Note |
+|---|---|---|---|---|
+| V5.3.3 | Output encoding prevents cross-site scripting | fail | — | Topic 04 |
+
+## V7 — Error handling and logging
+
+| ID | Requirement | Verdict | Evidence | Note |
+|---|---|---|---|---|
+| V7.1.1 | The application does not log credentials or payment details | fail | — | No audit logging exists at all; topic 08 |
+| V7.4.1 | A generic message is shown on unexpected errors | fail | — | Stack traces are exposed; topic 06 |
+
+## V14 — Configuration
+
+| ID | Requirement | Verdict | Evidence | Note |
+|---|---|---|---|---|
+| V14.2.1 | All components are up to date and free of known vulnerabilities | fail | — | No dependency scanning yet; topic 07 |
+| V14.4.3 | A Content Security Policy is set | fail | `frontend/nginx.conf` | No CSP header; topic 04 |
+| V14.5.3 | CORS allows only trusted origins | fail | `backend/.../SecurityConfig.java` | `allowedOriginPatterns("*")`; topic 06 |
