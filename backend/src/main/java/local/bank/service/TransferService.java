@@ -38,6 +38,11 @@ public class TransferService {
         Account to = accountRepository.findById(toAccountId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Target account not found"));
 
+        // TOPIC 02 FIX (A01): the caller may only debit an account they own.
+        if (!from.getOwner().getUsername().equals(callerUsername)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You do not own the source account");
+        }
+
         from.setBalance(from.getBalance().subtract(amount));
         to.setBalance(to.getBalance().add(amount));
         accountRepository.save(from);

@@ -14,7 +14,7 @@ import static org.hamcrest.Matchers.equalTo;
 class BrokenAccessControlTest {
 
     @Test
-    void aliceCanReadBobsAccount() {
+    void aliceCannotReadBobsAccount() {
         String aliceToken = TokenClient.tokenFor("alice");
 
         RestAssured.given()
@@ -23,12 +23,11 @@ class BrokenAccessControlTest {
                 .when()
                 .get("/api/accounts/2002")
                 .then()
-                .statusCode(200)                        // FLAW: should be 403
-                .body("ownerUsername", equalTo("bob")); // alice reads bob's data
+                .statusCode(403);   // attack blocked
     }
 
     @Test
-    void aliceCanDebitBobsAccount() {
+    void aliceCannotDebitBobsAccount() {
         String aliceToken = TokenClient.tokenFor("alice");
         String theft = "{\"fromAccountId\":2002,\"toAccountId\":1001,"
                 + "\"amount\":500.00,\"description\":\"theft\"}";
@@ -41,7 +40,7 @@ class BrokenAccessControlTest {
                 .when()
                 .post("/api/transfers")
                 .then()
-                .statusCode(204);                       // FLAW: should be 403
+                .statusCode(403);   // attack blocked
     }
 
     @Test

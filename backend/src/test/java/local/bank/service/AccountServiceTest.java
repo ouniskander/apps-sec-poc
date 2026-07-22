@@ -8,7 +8,9 @@ import org.springframework.test.context.ActiveProfiles;
 
 import java.util.List;
 
+import org.springframework.web.server.ResponseStatusException;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest
 @ActiveProfiles("test")
@@ -25,11 +27,17 @@ class AccountServiceTest {
         assertThat(aliceAccounts.get(0).getId()).isEqualTo(1001L);
     }
 
-    // TOPIC 01: documents the planted flaw. Topic 02 replaces this test.
     @Test
-    void findByIdReturnsAnyAccountRegardlessOfOwner() {
-        Account bobsAccount = accountService.findById(2002L, "alice");
+    void findByIdReturnsTheCallersOwnAccount() {
+        Account own = accountService.findById(1001L, "alice");
+        assertThat(own.getOwner().getUsername()).isEqualTo("alice");
+    }
 
-        assertThat(bobsAccount.getOwner().getUsername()).isEqualTo("bob");
+    @Test
+    void findByIdRejectsAccessToSomeoneElsesAccount() {
+        assertThatThrownBy(() -> accountService.findById(2002L, "alice"))
+                .isInstanceOf(ResponseStatusException.class)
+                .extracting(e -> ((ResponseStatusException) e).getStatusCode().value())
+                .isEqualTo(403);
     }
 }

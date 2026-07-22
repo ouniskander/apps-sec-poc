@@ -22,12 +22,14 @@ public class AccountService {
     }
 
     /**
-     * TOPIC 02 (A01 Broken Access Control): {@code callerUsername} is accepted and
-     * then ignored. Any authenticated user can read any account by guessing its id.
-     * The ownership check belongs here.
+     * TOPIC 02 FIX (A01): the caller may only read an account they own.
      */
     public Account findById(Long accountId, String callerUsername) {
-        return accountRepository.findById(accountId)
+        Account account = accountRepository.findById(accountId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Account not found"));
+        if (!account.getOwner().getUsername().equals(callerUsername)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not your account");
+        }
+        return account;
     }
 }

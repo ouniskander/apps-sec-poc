@@ -10,7 +10,9 @@ import org.springframework.test.context.ActiveProfiles;
 
 import java.math.BigDecimal;
 
+import org.springframework.web.server.ResponseStatusException;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @SpringBootTest
 @ActiveProfiles("test")
@@ -34,13 +36,13 @@ class TransferServiceTest {
         assertThat(bob.getBalance()).isEqualByComparingTo("3050.00");
     }
 
-    // TOPIC 01: documents the planted flaw. Topic 02 replaces this test.
     @Test
-    void allowsTransferFromAnAccountTheCallerDoesNotOwn() {
-        transferService.transfer(2002L, 1001L, new BigDecimal("100.00"), "theft", "alice");
+    void rejectsTransferFromAnAccountTheCallerDoesNotOwn() {
+        assertThatThrownBy(() ->
+                transferService.transfer(2002L, 1001L, new BigDecimal("100.00"), "theft", "alice"))
+                .isInstanceOf(ResponseStatusException.class);
 
         Account bob = accountRepository.findById(2002L).orElseThrow();
-
-        assertThat(bob.getBalance()).isEqualByComparingTo("2900.00");
+        assertThat(bob.getBalance()).isEqualByComparingTo("3000.00"); // unchanged
     }
 }
