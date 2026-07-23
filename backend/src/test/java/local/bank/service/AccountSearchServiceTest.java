@@ -23,11 +23,10 @@ class AccountSearchServiceTest {
         assertThat(results).allSatisfy(row -> assertThat(row.get("owner")).isEqualTo("alice"));
     }
 
-    // TOPIC 04: documents the SQL-injection flaw. Topic 04 fix replaces this test.
     @Test
-    void injectionBreaksOutOfTheUsernameFilter() {
+    void injectionIsNeutralizedByParameterization() {
         List<Map<String, Object>> results =
                 searchService.search("alice", "%' OR '1'='1' OR a.iban LIKE '%");
-        assertThat(results).anySatisfy(row -> assertThat(row.get("owner")).isEqualTo("bob"));
+        assertThat(results).noneSatisfy(row -> assertThat(row.get("owner")).isEqualTo("bob"));
     }
 }
