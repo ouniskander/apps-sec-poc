@@ -322,16 +322,20 @@ Delete the `insecureJwtDecoder()` bean and change the resource-server line back 
 git rm backend/src/main/java/local/bank/config/InsecureJwtDecoder.java
 ```
 
-- [ ] **Step 3: Add an explicit issuer + audience validator to `application.yml`**
+- [ ] **Step 3: Confirm the restored default validation (no config change)**
 
-Spring already validates signature, issuer, and expiry by default from the two URIs. Add an audience expectation as defence in depth. Under `spring.security.oauth2.resourceserver.jwt`, add:
+Spring's default resource-server decoder — driven by `issuer-uri` + `jwk-set-uri`
+already in `application.yml` — validates the signature (against Keycloak's JWKS),
+the issuer, and expiry. That is exactly what the forgery bypassed, so restoring it
+is the fix. No `application.yml` change is needed.
 
-```yaml
-          audiences:
-            - account
-```
-
-(Keycloak's default access tokens for `bank-frontend` carry `aud: account`. Spring 3.4 validates `audiences` automatically when the property is present.)
+Audience validation is deliberately **not** added: this realm's `bank-frontend`
+access tokens carry an empty `aud` claim (verified against the running realm), so a
+`spring.security.oauth2.resourceserver.jwt.audiences` check would reject every real
+token too. Binding an audience is a valid extra hardening step but requires adding
+a Keycloak audience protocol-mapper first; it is recorded as a follow-up in the
+topic doc rather than shipped half-done here. Signature + issuer validation alone
+fully closes the A07 forgery.
 
 - [ ] **Step 4: Write the backend unit test `JwtValidationTest.java`**
 
@@ -417,8 +421,8 @@ Expected: `ownerUsername : alice`. Legitimate tokens are unaffected; only forged
 - [ ] **Step 9: Commit and tag `03-fixed`**
 
 ```powershell
-git add backend/src backend/src/main/resources/application.yml security-tests/src
-git commit -m "fix: verify JWT signature and audience, rejecting forged tokens (A07)"
+git add backend/src security-tests/src
+git commit -m "fix: verify JWT signature against JWKS, rejecting forged tokens (A07)"
 git tag 03-fixed
 ```
 
@@ -463,8 +467,15 @@ proves the forged token is rejected; `JwtValidationTest` pins it at the unit lev
 | Framework | Rows moved |
 |---|---|
 | OWASP Top 10 | A07 → covered |
-| ASVS L1 | V2.2.1, V3.5.2, V3.5.3 → pass |
+| ASVS L1 | V3.5.2, V3.5.3 → pass |
 | ISO 27001 | A.8.5, A.8.24 → evidenced |
+
+## Follow-up (optional hardening)
+
+Access tokens in this realm carry an empty `aud` claim, so the backend does not
+bind the token to a specific audience. A future hardening step: add a Keycloak
+audience protocol-mapper so tokens carry `aud: bank-api`, then enable
+`spring.security.oauth2.resourceserver.jwt.audiences: [bank-api]`.
 ```
 
 - [ ] **Step 2: Update `docs/compliance/owasp-top10.md`**
@@ -480,7 +491,6 @@ Change the A07 row to:
 In the V2 Authentication section, and a new V3 row, add:
 
 ```markdown
-| V2.2.1 | Anti-automation / token integrity controls are enforced | pass | `JwtForgeryTest` (forged token → 401) | Topic 03 |
 | V3.5.2 | Stateless tokens use a digital signature that is verified | pass | `SecurityConfig` (JWKS validation), `JwtValidationTest` | Topic 03 |
 | V3.5.3 | Stateless token signatures are validated against a trusted key | pass | `application.yml` `jwk-set-uri` | Topic 03 |
 ```
@@ -530,7 +540,8 @@ git push origin 03-auth-jwt-flaws
 **Spec coverage (topic 03 row of the design):** "unvalidated JWT issuer/audience/expiry; a self-signed JWT gets in → full JWT validation, short TTL, refresh flow, Keycloak hardening."
 - self-signed/forged token accepted → Task 2 (`alg:none` forgery) ✓
 - full JWT validation restored → Task 3 Steps 1–2 ✓
-- issuer/audience validation → Task 3 Step 3 ✓
+- issuer validation → Task 3 Step 3 (Spring default, from `issuer-uri`) ✓
+- audience validation → intentionally deferred: real tokens have empty `aud`; recorded as follow-up (see topic doc) ✓
 - short TTL → already `accessTokenLifespan: 900` in `keycloak/realm.json` (15 min); noted, not re-changed ✓
 - refresh flow → already implemented in `token.interceptor.ts` (`keycloak.updateToken(30)`) from topic 01 ✓
 
@@ -538,4 +549,4 @@ git push origin 03-auth-jwt-flaws
 
 **Type consistency:** `ForgedTokenClient.forge(String)`, `TokenClient.BANK_BASE_URL`, `InsecureJwtDecoder` referenced consistently. The base64url literal in `JwtValidationTest` matches the `{"alg":"none"}` / `{"preferred_username":"bob"}` forgery used elsewhere.
 
-**Note on audience:** if Keycloak's `bank-frontend` access token does not carry `aud: account` in this realm build, Task 3 Step 3's `audiences` check would reject *real* tokens too. Task 3 Step 8 verifies a real login still works; if it returns 401, remove the `audiences` block (signature + issuer validation alone already closes the forgery) and note it in the topic doc.
+**Verified against the running realm:** alice's access token has `iss=http://localhost:8080/realms/bank` and an empty `aud`, which is why the fix relies on signature + issuer validation and defers audience binding.
