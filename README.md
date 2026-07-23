@@ -29,7 +29,7 @@ The `git diff` between the two tags is the lesson.
 | 02 | `02-broken-access-control` | IDOR on accounts and transfers | A01 | ✅ done |
 | 03 | `03-auth-jwt-flaws` | unvalidated JWT signature (identity forgery) | A07 | ✅ done |
 | 04 | `04-injection-xss` | SQL injection + stored XSS | A03 | ✅ done |
-| 05 | `05-business-logic` | negative amounts, transfer race condition | A04 | planned |
+| 05 | `05-business-logic` | negative amounts, overdraft, transfer race | A04 | ✅ done |
 | 06 | `06-secrets-and-config` | hardcoded secrets, verbose errors, CORS `*` | A05 | planned |
 | 07 | `07-vulnerable-dependencies` | known-CVE dependency | A06 | planned |
 | 08 | `08-logging-and-audit` | no audit trail | A09 | planned |

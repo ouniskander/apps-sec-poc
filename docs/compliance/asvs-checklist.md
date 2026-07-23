@@ -49,6 +49,7 @@ as each topic lands. It is not yet the complete Level 1 set.
 
 | ID | Requirement | Verdict | Evidence | Note |
 |---|---|---|---|---|
+| V5.1.1 | Input is validated positively (type, range, length) | pass | `TransferRequest` (`@Positive`), `TransferServiceTest` | Topic 05 |
 | V5.3.3 | Output encoding prevents cross-site scripting | pass | `frontend/src/app/transactions/transactions.component.ts` (escaped `{{ }}`) | Topic 04 |
 | V5.3.4 | Data selection uses parameterized queries | pass | `AccountSearchService` (bound parameters), `SqlInjectionTest` | Topic 04 |
 
@@ -58,6 +59,12 @@ as each topic lands. It is not yet the complete Level 1 set.
 |---|---|---|---|---|
 | V7.1.1 | The application does not log credentials or payment details | fail | — | No audit logging exists at all; topic 08 |
 | V7.4.1 | A generic message is shown on unexpected errors | fail | — | Stack traces are exposed; topic 06 |
+
+## V11 — Business logic
+
+| ID | Requirement | Verdict | Evidence | Note |
+|---|---|---|---|---|
+| V11.1.1 | The application enforces business-logic limits (e.g. no negative or excessive transfers) | pass | `TransferService` (positive amount, funds check, locking) | Topic 05 |
 
 ## V14 — Configuration
 
