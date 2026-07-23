@@ -22,8 +22,14 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/actuator/health").permitAll()
                 .anyRequest().authenticated())
-            .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> {}));
+            .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> jwt.decoder(insecureJwtDecoder())));
         return http.build();
+    }
+
+    // TOPIC 03 (A07): DELIBERATELY INSECURE — no signature verification. Fixed in 03-fixed.
+    @Bean
+    InsecureJwtDecoder insecureJwtDecoder() {
+        return new InsecureJwtDecoder();
     }
 
     // TOPIC 06 (A05 Security Misconfiguration): deliberately permissive.
