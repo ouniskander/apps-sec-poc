@@ -18,7 +18,7 @@ controls they contribute evidence toward.
 | A.8.15 | Logging | not started | topic 08 | — |
 | A.8.24 | Use of cryptography | evidenced | topic 01, topic 03 | JWT signature validation against JWKS |
 | A.8.26 | Application security requirements | partial | this repository | ASVS L1 checklist |
-| A.8.28 | Secure coding | partial | topics 02, 04, 05 | — |
+| A.8.28 | Secure coding | evidenced | topics 02, 03, 04 | ownership checks, JWT validation, parameterized queries + output encoding |
 | A.8.29 | Security testing in development and acceptance | partial | topic 02 onward | `security-tests/` |
 
 **Status values:** `not started`, `partial` (some evidence, gaps remain),

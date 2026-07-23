@@ -49,7 +49,8 @@ as each topic lands. It is not yet the complete Level 1 set.
 
 | ID | Requirement | Verdict | Evidence | Note |
 |---|---|---|---|---|
-| V5.3.3 | Output encoding prevents cross-site scripting | fail | — | Topic 04 |
+| V5.3.3 | Output encoding prevents cross-site scripting | pass | `frontend/src/app/transactions/transactions.component.ts` (escaped `{{ }}`) | Topic 04 |
+| V5.3.4 | Data selection uses parameterized queries | pass | `AccountSearchService` (bound parameters), `SqlInjectionTest` | Topic 04 |
 
 ## V7 — Error handling and logging
 
@@ -63,5 +64,5 @@ as each topic lands. It is not yet the complete Level 1 set.
 | ID | Requirement | Verdict | Evidence | Note |
 |---|---|---|---|---|
 | V14.2.1 | All components are up to date and free of known vulnerabilities | fail | — | No dependency scanning yet; topic 07 |
-| V14.4.3 | A Content Security Policy is set | fail | `frontend/nginx.conf` | No CSP header; topic 04 |
+| V14.4.3 | A Content Security Policy is set | pass | `frontend/nginx.conf` (`Content-Security-Policy`) | Topic 04 |
 | V14.5.3 | CORS allows only trusted origins | fail | `backend/.../SecurityConfig.java` | `allowedOriginPatterns("*")`; topic 06 |
