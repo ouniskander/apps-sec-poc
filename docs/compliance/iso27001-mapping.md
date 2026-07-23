@@ -8,10 +8,10 @@ controls they contribute evidence toward.
 
 | Control | Title | Status | Implemented by | Evidence |
 |---|---|---|---|---|
-| A.5.15 | Access control | partial | topic 02 | ASVS V4.1.1, V4.2.1 |
+| A.5.15 | Access control | evidenced | topic 02 | ASVS V4.1.1, V4.2.1 |
 | A.5.18 | Access rights | not started | topic 03 | — |
 | A.8.2 | Privileged access rights | not started | topic 03 | — |
-| A.8.3 | Information access restriction | partial | topic 02 | ASVS V4.1.2 |
+| A.8.3 | Information access restriction | evidenced | topic 02 | ASVS V4.1.2 |
 | A.8.5 | Secure authentication | partial | topic 01, topic 03 | Keycloak OIDC, `keycloak/realm.json` |
 | A.8.8 | Management of technical vulnerabilities | not started | topic 07 | — |
 | A.8.9 | Configuration management | not started | topic 06 | — |
