@@ -33,6 +33,8 @@ as each topic lands. It is not yet the complete Level 1 set.
 |---|---|---|---|---|
 | V3.1.1 | Session tokens never appear in URL parameters | pass | `frontend/src/app/auth/token.interceptor.ts` | Token travels only in the `Authorization` header |
 | V3.3.1 | Logout invalidates the session | pass | `frontend/src/app/app.component.ts` | Delegated to Keycloak `logout()` |
+| V3.5.2 | Stateless tokens use a digital signature that is verified | pass | `SecurityConfig` (JWKS validation), `JwtValidationTest` | Topic 03 |
+| V3.5.3 | Stateless token signatures are validated against a trusted key | pass | `application.yml` `jwk-set-uri` | Topic 03 |
 
 ## V4 — Access control
 
