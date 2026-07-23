@@ -271,10 +271,24 @@ and inside `AccountService`:
 
 - [ ] **Step 2: Write `transactions.component.ts` (the vulnerable version)**
 
+IMPORTANT: Angular's plain `[innerHTML]` binding is **safe** — its built-in
+`DomSanitizer` strips event handlers like `onerror`, so `<img onerror>` renders
+inert. The real-world XSS anti-pattern is calling
+`DomSanitizer.bypassSecurityTrustHtml()`, which disables that protection. That is
+what a developer writes when they "just want to render some HTML". The vulnerable
+component must use the bypass, or there is no XSS to demonstrate.
+
 ```ts
 import { Component, Input, OnChanges, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AccountService, Transaction } from '../accounts/account.service';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { AccountService } from '../accounts/account.service';
+
+interface RenderedTx {
+  safeDescription: SafeHtml;
+  amount: number;
+  direction: string;
+}
 
 @Component({
   selector: 'app-transactions',
@@ -283,9 +297,8 @@ import { AccountService, Transaction } from '../accounts/account.service';
   template: `
     <h2>Transactions for account {{ accountId }}</h2>
     <ul>
-      <!-- TOPIC 04 (A03 XSS): description rendered as live HTML. Fixed in 04-fixed. -->
       <li *ngFor="let t of transactions()">
-        <span [innerHTML]="t.description"></span>
+        <span [innerHTML]="t.safeDescription"></span>
         — {{ t.amount | number: '1.2-2' }} ({{ t.direction }})
       </li>
     </ul>
@@ -293,13 +306,24 @@ import { AccountService, Transaction } from '../accounts/account.service';
 })
 export class TransactionsComponent implements OnChanges {
   private accountService = inject(AccountService);
+  private sanitizer = inject(DomSanitizer);
 
   @Input() accountId = 1001;
-  transactions = signal<Transaction[]>([]);
+  transactions = signal<RenderedTx[]>([]);
 
   ngOnChanges(): void {
     this.accountService.accountDetail(this.accountId).subscribe({
-      next: (detail) => this.transactions.set(detail.transactions),
+      next: (detail) =>
+        this.transactions.set(
+          detail.transactions.map((t) => ({
+            // TOPIC 04 (A03 XSS): bypassSecurityTrustHtml disables Angular's built-in
+            // sanitizer, so an onerror payload in the description executes. The topic 04
+            // fix removes the bypass.
+            safeDescription: this.sanitizer.bypassSecurityTrustHtml(t.description),
+            amount: t.amount,
+            direction: t.direction,
+          })),
+        ),
     });
   }
 }
