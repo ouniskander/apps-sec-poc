@@ -6,13 +6,13 @@ import org.junit.jupiter.api.Test;
 import static local.bank.security.TokenClient.BANK_BASE_URL;
 
 /**
- * Topic 05 — A04. At tag 05-vuln a negative transfer amount is accepted (204),
- * reversing the money flow. Task 2 flips this to expect 400.
+ * Topic 05 — A04. At tag 05-vuln a negative amount was accepted; at 05-fixed
+ * server-side validation rejects it with 400.
  */
 class NegativeAmountTest {
 
     @Test
-    void negativeAmountIsAccepted() {
+    void negativeAmountIsRejected() {
         String aliceToken = TokenClient.tokenFor("alice");
         String body = "{\"fromAccountId\":1001,\"toAccountId\":2002,"
                 + "\"amount\":-500.00,\"description\":\"negative\"}";
@@ -25,6 +25,6 @@ class NegativeAmountTest {
                 .when()
                 .post("/api/transfers")
                 .then()
-                .statusCode(204);   // FLAW: negative amount accepted
+                .statusCode(400);   // rejected
     }
 }

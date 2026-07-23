@@ -25,22 +25,35 @@ public class TransferService {
     }
 
     /**
-     * TOPIC 02 (A01 Broken Access Control): {@code callerUsername} is ignored, so any
-     * authenticated user can debit any account.
-     * TOPIC 05 (A04 Insecure Design): no amount validation and no locking, so negative
-     * amounts and concurrent transfers both misbehave.
+     * TOPIC 05 FIX (A04): validates the amount is positive, verifies sufficient
+     * funds, and locks the account rows so concurrent transfers cannot race past
+     * the balance check. Ownership enforcement (topic 02) is retained.
      */
     @Transactional
     public void transfer(Long fromAccountId, Long toAccountId, BigDecimal amount,
                          String description, String callerUsername) {
-        Account from = accountRepository.findById(fromAccountId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Source account not found"));
-        Account to = accountRepository.findById(toAccountId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Target account not found"));
+        if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Amount must be positive");
+        }
+        if (fromAccountId.equals(toAccountId)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cannot transfer to the same account");
+        }
 
-        // TOPIC 02 FIX (A01): the caller may only debit an account they own.
+        // Lock both rows in a consistent (id-ascending) order to avoid deadlock.
+        Long firstId = Math.min(fromAccountId, toAccountId);
+        Long secondId = Math.max(fromAccountId, toAccountId);
+        Account first = accountRepository.findByIdForUpdate(firstId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Account not found"));
+        Account second = accountRepository.findByIdForUpdate(secondId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Account not found"));
+        Account from = fromAccountId.equals(firstId) ? first : second;
+        Account to = fromAccountId.equals(firstId) ? second : first;
+
         if (!from.getOwner().getUsername().equals(callerUsername)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You do not own the source account");
+        }
+        if (from.getBalance().compareTo(amount) < 0) {
+            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY, "Insufficient funds");
         }
 
         from.setBalance(from.getBalance().subtract(amount));

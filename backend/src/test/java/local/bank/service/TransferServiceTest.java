@@ -45,4 +45,22 @@ class TransferServiceTest {
         Account bob = accountRepository.findById(2002L).orElseThrow();
         assertThat(bob.getBalance()).isEqualByComparingTo("3000.00"); // unchanged
     }
+
+    @Test
+    void rejectsNegativeAmount() {
+        assertThatThrownBy(() ->
+                transferService.transfer(1001L, 2002L, new BigDecimal("-500.00"), "x", "alice"))
+                .isInstanceOf(ResponseStatusException.class)
+                .extracting(e -> ((ResponseStatusException) e).getStatusCode().value())
+                .isEqualTo(400);
+    }
+
+    @Test
+    void rejectsOverdraft() {
+        assertThatThrownBy(() ->
+                transferService.transfer(1001L, 2002L, new BigDecimal("999999.00"), "x", "alice"))
+                .isInstanceOf(ResponseStatusException.class)
+                .extracting(e -> ((ResponseStatusException) e).getStatusCode().value())
+                .isEqualTo(422);
+    }
 }
