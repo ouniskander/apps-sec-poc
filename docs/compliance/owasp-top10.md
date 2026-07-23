@@ -7,7 +7,7 @@ the topic named in the roadmap.
 |---|---|---|---|---|
 | A01 | Broken Access Control | `02-broken-access-control` | [PoC](../exploits/02-broken-access-control.md) | tag `02-fixed` |
 | A02 | Cryptographic Failures | not covered | — | — |
-| A03 | Injection | `04-injection-xss` | *pending* | *pending* |
+| A03 | Injection | `04-injection-xss` | [PoC](../exploits/04-injection-xss.md) | tag `04-fixed` |
 | A04 | Insecure Design | `05-business-logic` | *pending* | *pending* |
 | A05 | Security Misconfiguration | `06-secrets-and-config` | *pending* | *pending* |
 | A06 | Vulnerable and Outdated Components | `07-vulnerable-dependencies` | *pending* | *pending* |
