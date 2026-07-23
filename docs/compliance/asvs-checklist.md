@@ -38,10 +38,10 @@ as each topic lands. It is not yet the complete Level 1 set.
 
 | ID | Requirement | Verdict | Evidence | Note |
 |---|---|---|---|---|
-| V4.1.1 | The application enforces access control on a trusted service layer | fail | `AccountService.findById` | Topic 02 |
-| V4.1.2 | User and data attributes used for access control cannot be manipulated by the client | fail | `AccountController` | Account id is taken from the path with no ownership check; topic 02 |
-| V4.1.3 | The principle of least privilege is enforced per function | fail | — | Topic 02 |
-| V4.2.1 | Direct object references are verified against the caller's authorisation | fail | `AccountService.findById` | Textbook IDOR; topic 02 |
+| V4.1.1 | The application enforces access control on a trusted service layer | pass | `AccountService.findById`, `TransferService.transfer` (ownership check) | Topic 02 |
+| V4.1.2 | User and data attributes used for access control cannot be manipulated by the client | pass | `BrokenAccessControlTest.aliceCannotReadBobsAccount` (403) | Topic 02 |
+| V4.1.3 | The principle of least privilege is enforced per function | pass | tag `02-fixed` | Topic 02 |
+| V4.2.1 | Direct object references are verified against the caller's authorisation | pass | `BrokenAccessControlTest` (both attacks return 403) | Topic 02 |
 
 ## V5 — Validation and encoding
 

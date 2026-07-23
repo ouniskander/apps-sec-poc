@@ -5,7 +5,7 @@ the topic named in the roadmap.
 
 | ID | Category | Covered by | Exploit PoC | Fix |
 |---|---|---|---|---|
-| A01 | Broken Access Control | `02-broken-access-control` | *pending* | *pending* |
+| A01 | Broken Access Control | `02-broken-access-control` | [PoC](../exploits/02-broken-access-control.md) | tag `02-fixed` |
 | A02 | Cryptographic Failures | not covered | — | — |
 | A03 | Injection | `04-injection-xss` | *pending* | *pending* |
 | A04 | Insecure Design | `05-business-logic` | *pending* | *pending* |
