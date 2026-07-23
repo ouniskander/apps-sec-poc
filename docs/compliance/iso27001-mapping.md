@@ -12,11 +12,11 @@ controls they contribute evidence toward.
 | A.5.18 | Access rights | not started | topic 03 | — |
 | A.8.2 | Privileged access rights | not started | topic 03 | — |
 | A.8.3 | Information access restriction | evidenced | topic 02 | ASVS V4.1.2 |
-| A.8.5 | Secure authentication | partial | topic 01, topic 03 | Keycloak OIDC, `keycloak/realm.json` |
+| A.8.5 | Secure authentication | evidenced | topic 01, topic 03 | Keycloak OIDC, JWT signature validation, `JwtForgeryTest` |
 | A.8.8 | Management of technical vulnerabilities | not started | topic 07 | — |
 | A.8.9 | Configuration management | not started | topic 06 | — |
 | A.8.15 | Logging | not started | topic 08 | — |
-| A.8.24 | Use of cryptography | partial | topic 01, topic 03 | JWT signature validation, `application.yml` |
+| A.8.24 | Use of cryptography | evidenced | topic 01, topic 03 | JWT signature validation against JWKS |
 | A.8.26 | Application security requirements | partial | this repository | ASVS L1 checklist |
 | A.8.28 | Secure coding | partial | topics 02, 04, 05 | — |
 | A.8.29 | Security testing in development and acceptance | partial | topic 02 onward | `security-tests/` |

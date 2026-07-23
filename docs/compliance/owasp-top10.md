@@ -11,7 +11,7 @@ the topic named in the roadmap.
 | A04 | Insecure Design | `05-business-logic` | *pending* | *pending* |
 | A05 | Security Misconfiguration | `06-secrets-and-config` | *pending* | *pending* |
 | A06 | Vulnerable and Outdated Components | `07-vulnerable-dependencies` | *pending* | *pending* |
-| A07 | Identification and Authentication Failures | `03-auth-jwt-flaws` | *pending* | *pending* |
+| A07 | Identification and Authentication Failures | `03-auth-jwt-flaws` | [PoC](../exploits/03-auth-jwt-flaws.md) | tag `03-fixed` |
 | A08 | Software and Data Integrity Failures | not covered | — | — |
 | A09 | Security Logging and Monitoring Failures | `08-logging-and-audit` | *pending* | *pending* |
 | A10 | Server-Side Request Forgery | not covered | — | — |
