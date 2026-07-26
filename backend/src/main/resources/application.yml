@@ -1,5 +1,11 @@
 server:
   port: 8081
+  error:
+    # TOPIC 06 (A05): DELIBERATELY VERBOSE — leaks stack traces and messages to
+    # clients. Fixed in 06-fixed.
+    include-stacktrace: always
+    include-message: always
+    include-binding-errors: always
 
 spring:
   datasource:
