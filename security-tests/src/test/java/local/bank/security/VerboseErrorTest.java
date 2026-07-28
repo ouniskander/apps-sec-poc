@@ -4,16 +4,16 @@ import io.restassured.RestAssured;
 import org.junit.jupiter.api.Test;
 
 import static local.bank.security.TokenClient.BANK_BASE_URL;
-import static org.hamcrest.Matchers.notNullValue;
+import static org.hamcrest.Matchers.nullValue;
 
 /**
- * Topic 06 — A05. At tag 06-vuln an error response leaks a Java stack trace to
- * the client. Task 2 sanitizes it.
+ * Topic 06 — A05. At tag 06-fixed error responses are generic — no Java stack
+ * trace is leaked to the client.
  */
 class VerboseErrorTest {
 
     @Test
-    void errorResponseLeaksStackTrace() {
+    void errorResponseHidesStackTrace() {
         String aliceToken = TokenClient.tokenFor("alice");
 
         RestAssured.given()
@@ -24,6 +24,6 @@ class VerboseErrorTest {
                 .when()
                 .post("/api/transfers")
                 .then()
-                .body("trace", notNullValue());   // FLAW: stack trace leaked
+                .body("trace", nullValue());   // no stack trace leaked
     }
 }

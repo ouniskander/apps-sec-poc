@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: bankdb
       POSTGRES_USER: bank
-      POSTGRES_PASSWORD: bankpass
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bankpass}
     ports:
       - "5432:5432"
     healthcheck:
@@ -20,7 +20,7 @@ services:
     command: ["start-dev", "--import-realm"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
-      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
       KC_HEALTH_ENABLED: "true"
       # Pin the token issuer so it is always http://localhost:8080/realms/bank,
       # regardless of whether the endpoint is reached via localhost (browser) or
@@ -43,6 +43,8 @@ services:
   backend:
     build: ./backend
     container_name: bank-backend
+    environment:
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-bankpass}
     depends_on:
       postgres:
         condition: service_healthy
