@@ -1,11 +1,17 @@
 server:
   port: 8081
+  error:
+    # TOPIC 06 FIX (A05): errors are generic — no stack traces, messages, or
+    # binding details are leaked to clients.
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
 
 spring:
   datasource:
     url: jdbc:postgresql://postgres:5432/bankdb
     username: bank
-    password: bankpass
+    password: ${SPRING_DATASOURCE_PASSWORD:bankpass}
   jpa:
     hibernate:
       ddl-auto: create-drop

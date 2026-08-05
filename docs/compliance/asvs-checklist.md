@@ -58,7 +58,7 @@ as each topic lands. It is not yet the complete Level 1 set.
 | ID | Requirement | Verdict | Evidence | Note |
 |---|---|---|---|---|
 | V7.1.1 | The application does not log credentials or payment details | fail | — | No audit logging exists at all; topic 08 |
-| V7.4.1 | A generic message is shown on unexpected errors | fail | — | Stack traces are exposed; topic 06 |
+| V7.4.1 | A generic message is shown on unexpected errors | pass | `application.yml` (`include-stacktrace: never`), `VerboseErrorTest` | Topic 06 |
 
 ## V11 — Business logic
 
@@ -72,4 +72,5 @@ as each topic lands. It is not yet the complete Level 1 set.
 |---|---|---|---|---|
 | V14.2.1 | All components are up to date and free of known vulnerabilities | fail | — | No dependency scanning yet; topic 07 |
 | V14.4.3 | A Content Security Policy is set | pass | `frontend/nginx.conf` (`Content-Security-Policy`) | Topic 04 |
-| V14.5.3 | CORS allows only trusted origins | fail | `backend/.../SecurityConfig.java` | `allowedOriginPatterns("*")`; topic 06 |
+| V14.4.4 | Security headers (X-Content-Type-Options, X-Frame-Options) are set | pass | `frontend/nginx.conf`, Spring Security defaults | Topic 06 |
+| V14.5.3 | CORS allows only trusted origins | pass | `SecurityConfig` (`allowedOrigins localhost:4200`), `CorsMisconfigTest` | Topic 06 |
