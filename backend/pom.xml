@@ -47,6 +47,15 @@
       <scope>runtime</scope>
     </dependency>
 
+    <!-- TOPIC 07 (A06): commons-text 1.9 carries CVE-2022-42889 (Text4Shell).
+         Its StringSubstitutor.createInterpolator() enables dns/url/script lookups
+         by default. Upgraded to 1.10.0 at tag 07-fixed. -->
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-text</artifactId>
+      <version>1.9</version>
+    </dependency>
+
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
