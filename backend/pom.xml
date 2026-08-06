@@ -79,6 +79,22 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
       </plugin>
+
+      <!-- TOPIC 07 (A06): software-composition analysis. Fails the build on any
+           dependency with CVSS >= 7. Runs in CI (see .github/workflows/ci.yml)
+           with an NVD API key; catches commons-text CVE-2022-42889 at 07-vuln. -->
+      <plugin>
+        <groupId>org.owasp</groupId>
+        <artifactId>dependency-check-maven</artifactId>
+        <version>11.1.0</version>
+        <configuration>
+          <failBuildOnCVSS>7</failBuildOnCVSS>
+          <formats>
+            <format>HTML</format>
+            <format>JSON</format>
+          </formats>
+        </configuration>
+      </plugin>
     </plugins>
   </build>
 </project>
