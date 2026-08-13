@@ -4,18 +4,17 @@ import io.restassured.RestAssured;
 import org.junit.jupiter.api.Test;
 
 import static local.bank.security.TokenClient.BANK_BASE_URL;
-import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.equalTo;
 
 /**
- * Topic 07 — A06. At tag 07-vuln the notification-preview endpoint renders user
- * templates through Commons Text 1.9's interpolating substitutor (CVE-2022-42889).
- * A ${dns:...} lookup is resolved server-side, proving the injection primitive is
- * live. Task 3 upgrades the library so the same placeholder renders inertly.
+ * Topic 07 — A06. At tag 07-fixed commons-text 1.10.0 removes the dns/url/script
+ * lookups from the interpolator's defaults, so the preview endpoint returns the
+ * placeholder literally instead of resolving it.
  */
 class Text4ShellTest {
 
     @Test
-    void templateInjectionResolvesDnsLookup() {
+    void templateInjectionIsInert() {
         String aliceToken = TokenClient.tokenFor("alice");
 
         RestAssured.given()
@@ -27,6 +26,6 @@ class Text4ShellTest {
                 .post("/api/notifications/preview")
                 .then()
                 .statusCode(200)
-                .body("preview", containsString("127.0.0.1"));   // FLAW: lookup fired
+                .body("preview", equalTo("${dns:address|localhost}"));   // inert
     }
 }
