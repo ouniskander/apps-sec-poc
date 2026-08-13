@@ -70,7 +70,7 @@ as each topic lands. It is not yet the complete Level 1 set.
 
 | ID | Requirement | Verdict | Evidence | Note |
 |---|---|---|---|---|
-| V14.2.1 | All components are up to date and free of known vulnerabilities | fail | — | No dependency scanning yet; topic 07 |
+| V14.2.1 | All components are up to date and free of known vulnerabilities | partial | `backend/pom.xml` (commons-text 1.10.0), Dependency-Check + `npm audit` in CI | Backend clean; Angular 19 advisories tracked (breaking upgrade), topic 07 |
 | V14.4.3 | A Content Security Policy is set | pass | `frontend/nginx.conf` (`Content-Security-Policy`) | Topic 04 |
 | V14.4.4 | Security headers (X-Content-Type-Options, X-Frame-Options) are set | pass | `frontend/nginx.conf`, Spring Security defaults | Topic 06 |
 | V14.5.3 | CORS allows only trusted origins | pass | `SecurityConfig` (`allowedOrigins localhost:4200`), `CorsMisconfigTest` | Topic 06 |
