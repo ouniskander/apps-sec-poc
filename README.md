@@ -31,7 +31,7 @@ The `git diff` between the two tags is the lesson.
 | 04 | `04-injection-xss` | SQL injection + stored XSS | A03 | ✅ done |
 | 05 | `05-business-logic` | negative amounts, overdraft, transfer race | A04 | ✅ done |
 | 06 | `06-secrets-and-config` | hardcoded secrets, verbose errors, CORS `*` | A05 | ✅ done |
-| 07 | `07-vulnerable-dependencies` | known-CVE dependency | A06 | planned |
+| 07 | `07-vulnerable-dependencies` | known-CVE dependency (Text4Shell) | A06 | ✅ done |
 | 08 | `08-logging-and-audit` | no audit trail | A09 | planned |
 | 09 | `09-compliance-audit` | *(report only)* | — | planned |
 

@@ -13,7 +13,7 @@ controls they contribute evidence toward.
 | A.8.2 | Privileged access rights | not started | topic 03 | — |
 | A.8.3 | Information access restriction | evidenced | topic 02 | ASVS V4.1.2 |
 | A.8.5 | Secure authentication | evidenced | topic 01, topic 03 | Keycloak OIDC, JWT signature validation, `JwtForgeryTest` |
-| A.8.8 | Management of technical vulnerabilities | not started | topic 07 | — |
+| A.8.8 | Management of technical vulnerabilities | evidenced | topic 07 | SCA in CI (Dependency-Check + npm audit), documented upgrade path |
 | A.8.9 | Configuration management | evidenced | topic 06 | restricted CORS, sanitized errors, security headers, externalized secrets |
 | A.8.15 | Logging | not started | topic 08 | — |
 | A.8.24 | Use of cryptography | evidenced | topic 01, topic 03 | JWT signature validation against JWKS |
