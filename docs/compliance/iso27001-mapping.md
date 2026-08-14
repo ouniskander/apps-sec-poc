@@ -15,7 +15,7 @@ controls they contribute evidence toward.
 | A.8.5 | Secure authentication | evidenced | topic 01, topic 03 | Keycloak OIDC, JWT signature validation, `JwtForgeryTest` |
 | A.8.8 | Management of technical vulnerabilities | evidenced | topic 07 | SCA in CI (Dependency-Check + npm audit), documented upgrade path |
 | A.8.9 | Configuration management | evidenced | topic 06 | restricted CORS, sanitized errors, security headers, externalized secrets |
-| A.8.15 | Logging | not started | topic 08 | — |
+| A.8.15 | Logging | evidenced | topic 08 | Structured audit trail over money movement and access-control decisions, admin-only, no credentials in logs |
 | A.8.24 | Use of cryptography | evidenced | topic 01, topic 03 | JWT signature validation against JWKS |
 | A.8.26 | Application security requirements | partial | this repository | ASVS L1 checklist |
 | A.8.28 | Secure coding | evidenced | topics 02, 03, 04, 05 | ownership checks, JWT validation, parameterized queries + output encoding, transfer validation + locking |

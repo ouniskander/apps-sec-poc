@@ -13,5 +13,5 @@ the topic named in the roadmap.
 | A06 | Vulnerable and Outdated Components | `07-vulnerable-dependencies` | [PoC](../exploits/07-vulnerable-dependencies.md) | tag `07-fixed` |
 | A07 | Identification and Authentication Failures | `03-auth-jwt-flaws` | [PoC](../exploits/03-auth-jwt-flaws.md) | tag `03-fixed` |
 | A08 | Software and Data Integrity Failures | not covered | — | — |
-| A09 | Security Logging and Monitoring Failures | `08-logging-and-audit` | *pending* | *pending* |
+| A09 | Security Logging and Monitoring Failures | `08-logging-and-audit` | [PoC](../exploits/08-logging-and-audit.md) | tag `08-fixed` |
 | A10 | Server-Side Request Forgery | not covered | — | — |
