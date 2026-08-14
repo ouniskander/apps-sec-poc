@@ -57,7 +57,7 @@ as each topic lands. It is not yet the complete Level 1 set.
 
 | ID | Requirement | Verdict | Evidence | Note |
 |---|---|---|---|---|
-| V7.1.1 | The application does not log credentials or payment details | fail | — | No audit logging exists at all; topic 08 |
+| V7.1.1 | The application does not log credentials or payment details | pass | `RequestLoggingFilter` deleted at `08-fixed`, `AuditService` (actor and outcome, no secrets) | Topic 08; `08-vuln` shipped the leak that this removes |
 | V7.4.1 | A generic message is shown on unexpected errors | pass | `application.yml` (`include-stacktrace: never`), `VerboseErrorTest` | Topic 06 |
 
 ## V11 — Business logic
